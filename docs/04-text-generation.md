@@ -50,6 +50,8 @@ This prevents the model from sampling extremely unlikely tokens. With a characte
 ## The Full Generate Function
 
 ```python
+import torch
+
 @torch.no_grad()
 def generate(model, prompt, stoi, itos, max_new_tokens=200, temperature=0.8, top_k=40):
     device = next(model.parameters()).device
@@ -92,6 +94,7 @@ Add this to the bottom of `generate.py` so you can run it from the terminal:
 ```python
 if __name__ == "__main__":
     import argparse
+    from model import GPT
 
     parser = argparse.ArgumentParser(description="Generate text from a trained GPT checkpoint")
     parser.add_argument("checkpoint", help="Path to checkpoint file (e.g. checkpoint_final.pt)")
