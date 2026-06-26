@@ -27,6 +27,8 @@ Training uses Apple Silicon GPU (MPS), NVIDIA GPU (CUDA), or CPU automatically. 
 
 ### Local (recommended)
 
+Clone this repo on your computer: `git clone ...`
+
 Install [uv](https://docs.astral.sh/uv/) if you don't have it:
 
 ```bash
@@ -41,6 +43,7 @@ Then set up the project:
 
 ```bash
 uv sync
+source .venv/bin/activate
 mkdir scratchpad && cd scratchpad
 ```
 
