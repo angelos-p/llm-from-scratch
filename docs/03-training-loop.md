@@ -96,6 +96,7 @@ For character-level training on Shakespeare, plain `AdamW` with `lr=1e-3` and li
 ```python
 import json
 from tqdm import tqdm
+from model import GPTConfig, GPT
 
 def train(data_path, max_steps=5000, batch_size=64,
           n_layer=6, n_head=6, n_embd=384, block_size=256):
