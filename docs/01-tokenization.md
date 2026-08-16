@@ -42,6 +42,8 @@ Character-level tokenization works well for small datasets like Shakespeare (~1M
 
 This matters more than you'd expect. GPT-2's tokenizer (BPE, 50,257 tokens) turns Shakespeare into ~338k tokens with ~11,700 unique token types. Most token bigrams appear only once or twice — the data is too sparse for the model to learn sequential patterns. We tested this: with BPE on Shakespeare, training loss gets stuck at ~6.3 (unigram frequency) and never improves. With character-level, it drops to ~1.5.
 
+**Why does sparsity block learning?** A model only learns "what follows what" from patterns it sees repeatedly. Character-level has ~4,200 possible token pairs, so each shows up thousands of times in 1M characters (dense, learnable signal). BPE has ~137 million possible pairs, so across just 338k tokens, most occur only once or twice (indistinguishable from coincidence). With no reliable sequential signal, the model can only learn overall token frequencies (the unigram floor) and stops there.
+
 ## The Tradeoff
 
 Character-level doesn't scale to large datasets:
